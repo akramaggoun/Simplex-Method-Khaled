@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simplex Solver Pro</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i> Simplex<span>Pro By Khaled Bougoffa</span>
+            </div>
+            <div class="header-controls">
+                <button id="reset-btn" class="btn secondary"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Configuration Section -->
+            <section id="config-section" class="card fade-in">
+                <h2>Problem Configuration</h2>
+                <div class="config-grid">
+                    <div class="input-group">
+                        <label for="num-variables">Variables</label>
+                        <input type="number" id="num-variables" min="2" max="10" value="2">
+                    </div>
+                    <div class="input-group">
+                        <label for="num-constraints">Constraints</label>
+                        <input type="number" id="num-constraints" min="1" max="10" value="2">
+                    </div>
+                    <div class="input-group">
+                        <label>Objective</label>
+                        <div class="toggle-switch">
+                            <input type="radio" id="max" name="objective" value="max" checked>
+                            <label for="max">Max</label>
+                            <input type="radio" id="min" name="objective" value="min">
+                            <label for="min">Min</label>
+                            <span class="slider"></span>
+                        </div>
+                    </div>
+                </div>
+                <button id="generate-btn" class="btn primary">Generate Tableau</button>
+            </section>
+
+            <!-- Input Matrix Section -->
+            <section id="input-section" class="card hidden">
+                <div class="section-header">
+                    <h2>Define Objective & Constraints</h2>
+                </div>
+
+                <div id="objective-function-container" class="input-block">
+                    <!-- Dynamic Objective Function -->
+                </div>
+
+                <div id="constraints-container" class="input-block">
+                    <!-- Dynamic Constraints -->
+                </div>
+
+                <button id="solve-btn" class="btn primary pulse-animation">Solve Problem <i
+                        class="fa-solid fa-arrow-right"></i></button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="hidden">
+                <div class="card result-summary">
+                    <h2>Optimal Solution Found</h2>
+                    <div id="final-result-value" class="highlight-result">Z = 0</div>
+                    <div id="variable-values" class="var-tags">
+                        <!-- x1 = 5, x2 = 10 -->
+                    </div>
+                </div>
+
+                <div id="steps-container">
+                    <!-- Step by step tableaus -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Khaled Bougoffa &copy; Simplex Pro. Built for Optimization.</p>
+        </footer>
+    </div>
+
+    <script src="background.js"></script>
+    <script src="simplex.js"></script>
+</body>
+
+</html>
